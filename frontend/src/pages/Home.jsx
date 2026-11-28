@@ -1,7 +1,6 @@
 
 import React from "react";
 
-import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import MovieCard from "../components/MovieCard";
 import Footer from "../components/Footer";
@@ -21,9 +20,6 @@ function Home() {
 
   return (
     <div className="home-page">
-
-      <Navbar />
-
       <Hero />
 
       <section className="trending-section" id="trending">

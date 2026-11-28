@@ -1,7 +1,22 @@
 
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 
 function Navbar() {
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    const query = search.trim();
+
+    if (query) {
+      navigate(`/search?q=${encodeURIComponent(query)}`);
+      setSearch("");
+    }
+  };
   return (
     <nav className="navbar">
       <a href="/" className="logo">
@@ -21,6 +36,19 @@ function Navbar() {
           Sign Up
         </a>
       </div>
+
+      <form className="search-form" onSubmit={handleSearch}>
+        <input
+          type="search"
+          placeholder="Search movies, actors, genres..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <button type="submit">
+          Search
+        </button>
+      </form>
     </nav>
   );
 }

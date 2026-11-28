@@ -4,7 +4,7 @@ import React from "react";
 function Footer() {
   return (
     <footer className="footer" id="about">
-      <h2>Cine<span>Match</span> AI</h2>
+      <h2>Cine<span>Match</span></h2>
 
       <p>
         Discover your next favourite movie with
@@ -12,7 +12,7 @@ function Footer() {
       </p>
 
       <p className="copyright">
-        © 2026 CineMatch AI. All Rights Reserved.
+        © 2026 CineMatch . All Rights Reserved.
       </p>
     </footer>
   );

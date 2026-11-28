@@ -182,3 +182,42 @@
     border-right-color: var(--border);
   }
 }
+
+/* Search Bar */
+.search-form {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 450px;
+  min-width: 200px;
+  gap: 8px;
+}
+
+.search-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 15px;
+  border: 1px solid #444;
+  border-radius: 25px;
+  outline: none;
+  background: #20202c;
+  color: white;
+  font-size: 14px;
+}
+
+.search-form input:focus {
+  border-color: #e50914;
+}
+
+.search-form button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 25px;
+  background: #e50914;
+  color: white;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  background: #b80710;
+}
