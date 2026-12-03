@@ -6,6 +6,20 @@ import { useNavigate } from "react-router-dom";
 function Navbar() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("cinematch_user"));
+    } catch {
+      return null;
+    }
+  });
+
+  const logout = () => {
+    localStorage.removeItem("cinematch_token");
+    localStorage.removeItem("cinematch_user");
+    setUser(null);
+    navigate("/");
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -31,10 +45,17 @@ function Navbar() {
       </div>
 
       <div className="nav-buttons">
-        <a href="/login" className="login-btn">Login</a>
-        <a href="/register" className="register-btn">
-          Sign Up
-        </a>
+        {user ? (
+          <>
+            <span className="nav-user">Hi, {user.name}</span>
+            <button type="button" className="logout-btn" onClick={logout}>Logout</button>
+          </>
+        ) : (
+          <>
+            <a href="/login" className="login-btn">Login</a>
+            <a href="/register" className="register-btn">Sign Up</a>
+          </>
+        )}
       </div>
 
       <form className="search-form" onSubmit={handleSearch}>

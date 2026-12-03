@@ -1,5 +1,23 @@
 # React + Vite
 
+## Running CineMatch locally
+
+Start the backend and frontend in separate terminals from the project root:
+
+```powershell
+cd backend
+npm start
+```
+
+```powershell
+cd frontend
+npm run dev
+```
+
+The Vite development server proxies `/api` requests to `http://127.0.0.1:5000`.
+For a deployed frontend, set `VITE_API_URL` to the backend's public base URL
+before building (for example, `https://api.example.com`).
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
