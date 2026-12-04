@@ -19,8 +19,8 @@ function Login() {
 
       localStorage.setItem("cinematch_token", data.token);
       localStorage.setItem("cinematch_user", JSON.stringify(data.user));
+      window.dispatchEvent(new Event("cinematch-auth-change"));
       navigate("/");
-      window.location.reload();
     } catch (err) {
       setError(err.message);
     } finally {

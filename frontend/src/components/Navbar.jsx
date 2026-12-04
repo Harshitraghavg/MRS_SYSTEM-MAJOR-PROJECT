@@ -1,23 +1,30 @@
-
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 
 function Navbar() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
-  const [user, setUser] = useState(() => {
+  const readUser = () => {
     try {
       return JSON.parse(localStorage.getItem("cinematch_user"));
     } catch {
       return null;
     }
-  });
+  };
+  const [user, setUser] = useState(readUser);
+
+  useEffect(() => {
+    const refreshUser = () => setUser(readUser());
+    window.addEventListener("cinematch-auth-change", refreshUser);
+    return () => window.removeEventListener("cinematch-auth-change", refreshUser);
+  }, []);
 
   const logout = () => {
     localStorage.removeItem("cinematch_token");
     localStorage.removeItem("cinematch_user");
     setUser(null);
+    window.dispatchEvent(new Event("cinematch-auth-change"));
     navigate("/");
   };
 
@@ -33,12 +40,12 @@ function Navbar() {
   };
   return (
     <nav className="navbar">
-      <a href="/" className="logo">
+      <Link to="/" className="logo">
         Cine<span>Match</span>
-      </a>
+      </Link>
 
       <div className="nav-links">
-        <a href="/">Home</a>
+        <Link to="/">Home</Link>
         <a href="#trending">Movies</a>
         <a href="#genres">Genres</a>
         <a href="#about">About</a>
@@ -52,8 +59,8 @@ function Navbar() {
           </>
         ) : (
           <>
-            <a href="/login" className="login-btn">Login</a>
-            <a href="/register" className="register-btn">Sign Up</a>
+            <Link to="/login" className="login-btn">Login</Link>
+            <Link to="/register" className="register-btn">Sign Up</Link>
           </>
         )}
       </div>

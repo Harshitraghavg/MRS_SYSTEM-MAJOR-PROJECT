@@ -1,5 +1,5 @@
-
 import React from "react";
+import { Link } from "react-router-dom";
 
 import Hero from "../components/Hero";
 import MovieCard from "../components/MovieCard";
@@ -29,7 +29,7 @@ function Home() {
             <h2>Popular Movies</h2>
           </div>
 
-          <a href="/movies">View All →</a>
+          <Link to="/search">View All →</Link>
         </div>
 
         <div className="movie-grid">
@@ -45,13 +45,13 @@ function Home() {
 
         <div className="genre-list">
           {genres.map((genre) => (
-            <a
-              href={`/movies?genre=${encodeURIComponent(genre)}`}
+            <Link
+              to={`/search?q=${encodeURIComponent(genre)}`}
               className="genre-card"
               key={genre}
             >
               {genre} →
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -64,9 +64,9 @@ function Home() {
             Our intelligent recommendation system helps
             you discover movies based on your interests.
           </p>
-          <a href="/recommendations" className="explore-btn">
+          <Link to="/search" className="explore-btn">
             Get Recommendations →
-          </a>
+          </Link>
         </div>
       </section>
 
